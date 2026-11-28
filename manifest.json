@@ -1,0 +1,32 @@
+{
+  "name": "\u62fc\u97f3\u62fc\u8bfb",
+  "short_name": "\u62fc\u97f3\u62fc\u8bfb",
+  "description": "\u628a\u58f0\u6bcd\u548c\u97f5\u6bcd\u5408\u8d77\u6765\uff0c\u770b\u6e05\u6bcf\u4e2a\u97f3\u8282\u662f\u600e\u4e48\u62fc\u51fa\u6765\u7684",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9F2",
+  "theme_color": "#FFF9F2",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>&#35835;&#38899;&#26680;&#26597;</title>
+<style>
+  body{margin:0;padding:18px 14px 40px;font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       background:#FBF7EF;color:#33291F;}
+  h1{font-size:19px;margin:0 0 4px;}
+  p.sub{margin:0 0 18px;color:#8A7A66;font-size:13px;}
+  .row{background:#FFFDF7;border:1.5px solid #E8DECC;border-radius:14px;padding:12px 14px;margin-bottom:12px;}
+  .row h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px;}
+  .row h2 b{font-size:22px;font-weight:800;}
+  .row h2 em{font-style:normal;color:#8A7A66;font-size:12px;font-weight:400;}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;}
+  button{
+    flex:1;min-width:88px;padding:13px 8px;border-radius:11px;border:1.5px solid #E8DECC;
+    background:#FBF7EF;color:#33291F;font-size:14px;font-weight:700;cursor:pointer;
+    font-family:inherit;
+  }
+  button:active{background:#FEF3C7;border-color:#FCD34D;}
+  button.playing{background:#D1FAE5;border-color:#6EE7B7;}
+  .tip{margin-top:6px;font-size:12px;color:#9C8F7C;}
+  .note{background:#FEF3C7;border:1.5px solid #FCD34D;border-radius:12px;padding:11px 13px;
+        font-size:13px;line-height:1.65;color:#7A5A00;margin-bottom:16px;}
+</style>
+</head>
+<body>
+<h1>&#35835;&#38899;&#26680;&#26597;</h1>
+<p class="sub">&#21516;&#19968;&#20010;&#38899;&#65292;&#19977;&#22871;&#32769;&#24072;&#21508;&#28857;&#19968;&#19979;&#65292;&#21548;&#21738;&#20010;&#19981;&#23545;</p>
+
+<div class="note" id="note">
+  &#35201;&#21548;&#30340;&#37325;&#28857;&#65306;<b>z / c / s</b> &#26159;&#8220;&#24179;&#33292;&#8221;&#65288;&#33292;&#23574;&#25269;&#19979;&#29273;&#65289;&#65292;<b>zh / ch / sh</b> &#26159;&#8220;&#32728;&#33292;&#8221;&#65288;&#33292;&#23574;&#24448;&#19978;&#32728;&#65289;&#12290;
+  &#22914;&#26524;&#26576;&#19968;&#22871;&#30340; z &#21548;&#30528;&#20687;&#8220;&#30693;&#8221;&#12289;c &#21548;&#30528;&#20687;&#8220;&#21507;&#8221;&#65292;&#37027;&#23601;&#26159;&#38169;&#30340;&#12290;
+</div>
+
+<div id="list"></div>
+
+<script>
+var VOICES = [
+  { id: "yabla",   name: "\u8001\u5e08\u4e00\uff08\u9ed8\u8ba4\uff09" },
+  { id: "dig",     name: "\u8001\u5e08\u4e8c" },
+  { id: "mandarin",name: "\u8001\u5e08\u4e09" }
+];
+var ITEMS = [
+  { f: "sm_z",  k: "z",  py: "z\u012b",  desc: "\u5e73\u820c \u00b7 \u8d44" },
+  { f: "sm_c",  k: "c",  py: "c\u012b",  desc: "\u5e73\u820c \u00b7 \u75b5" },
+  { f: "sm_s",  k: "s",  py: "s\u012b",  desc: "\u5e73\u820c \u00b7 \u4e1d" },
+  { f: "sm_zh", k: "zh", py: "zh\u012b", desc: "\u7fd8\u820c \u00b7 \u77e5" },
+  { f: "sm_ch", k: "ch", py: "ch\u012b", desc: "\u7fd8\u820c \u00b7 \u5403" },
+  { f: "sm_sh", k: "sh", py: "sh\u012b", desc: "\u7fd8\u820c \u00b7 \u8bd7" },
+  { f: "zt_yu", k: "yu", py: "y\u00fa",  desc: "\u9c7c" },
+  { f: "zt_wu", k: "wu", py: "w\u016b",  desc: "\u4e4c" }
+];
+
+var audio = new Audio();
+audio.preload = "auto";
+var curBtn = null;
+
+function play(url, btn) {
+  if (curBtn) curBtn.classList.remove("playing");
+  curBtn = btn;
+  btn.classList.add("playing");
+  audio.pause();
+  audio.src = url;
+  audio.currentTime = 0;
+  audio.play().catch(function () { });
+  audio.onended = function () { btn.classList.remove("playing"); };
+}
+
+var box = document.getElementById("list");
+ITEMS.forEach(function (it) {
+  var row = document.createElement("div");
+  row.className = "row";
+  var h = document.createElement("h2");
+  h.innerHTML = "<b>" + it.k + "</b><em>" + it.py + " \u00b7 " + it.desc + "</em>";
+  row.appendChild(h);
+
+  var bs = document.createElement("div");
+  bs.className = "btns";
+  VOICES.forEach(function (v) {
+    var btn = document.createElement("button");
+    btn.textContent = v.name;
+    btn.onclick = function () {
+      play("voices/" + v.id + "/" + it.f + ".mp3?v=98", btn);
+    };
+    bs.appendChild(btn);
+  });
+  row.appendChild(bs);
+  box.appendChild(row);
+});
+</script>
+</body>
+</html>
